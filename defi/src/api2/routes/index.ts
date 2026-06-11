@@ -10,7 +10,7 @@ import { getCurrentUnixTimestamp } from "../../utils/date";
 import { chainNameToIdMap, chainKeyToChainLabelMap, chainLabelsToKeyMap, getChainLabelFromKey } from "../../utils/normalizeChain";
 import { getR2 } from "../../utils/r2";
 import { get20MinDate } from "../../utils/shared";
-import sluggify from "../../utils/sluggify";
+import sluggify, { sluggifyString } from "../../utils/sluggify";
 import { cache, getLastHourlyRecord, getLastHourlyTokensUsd, protocolHasMisrepresentedTokens, } from "../cache";
 import { cachedCraftParentProtocolV2, craftParentProtocolV2 } from "../utils/craftParentProtocolV2";
 import { craftProtocolV2 } from "../utils/craftProtocolV2";
@@ -102,8 +102,7 @@ export default function setRoutes(router: HyperExpress.Router, routerBasePath: s
   router.get("/chainAssets", r2Wrapper({ endpoint: 'chainAssets' }));
   router.get("/chain-assets/chains", r2Wrapper({ endpoint: 'chainAssets' }));
   router.get("/chain-assets/raw", r2Wrapper({ endpoint: 'chainAssetsRaw' }));
-  // not used anywhere atm, need to pre-compute it if start using it
-  // router.get("/chain-assets/chart/:chain", ew(async (req: any, res: any) => chainAssetsHandler(req, res, { isFlows: false, isHistorical: true })));
+  router.get("/chain-assets/chart/:chain", chainAssetsChartFileHandler);
   router.get("/chain-assets/flows/24h", defaultFileHandler);  // pre-computed now
   // not used anywhere atm, need to pre-compute it if start using it
   // router.get("/chain-assets/historical-flows/:chain/:period", ew(async (req: any, res: any) => chainAssetsHandler(req, res, { isFlows: true, isHistorical: true })));
@@ -233,6 +232,21 @@ export default function setRoutes(router: HyperExpress.Router, routerBasePath: s
 
       return normalizedPath;
     }
+  }
+
+  function chainAssetsChartFileHandler(req: HyperExpress.Request, res: HyperExpress.Response) {
+    let chain: string;
+    try {
+      chain = decodeURIComponent(req.path_parameters.chain);
+    } catch {
+      return errorResponse(res, "Invalid chain", { statusCode: 400 });
+    }
+
+    if (!chain || chain.includes("/") || chain.includes("\\") || chain.includes("..")) {
+      return errorResponse(res, "Invalid chain", { statusCode: 400 });
+    }
+
+    return fileResponse(`chain-assets/chart/${sluggifyString(chain)}`, res);
   }
 
   function configRouteResponse(_req: HyperExpress.Request, res: HyperExpress.Response) {

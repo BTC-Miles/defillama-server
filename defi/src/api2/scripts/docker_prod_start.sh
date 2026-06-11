@@ -48,6 +48,7 @@ else
 
     llama_runner cron-raises
     llama_runner cron-tvl
+    llama_runner cron-chain-assets-chart
     llama_runner cron-dimensions
     llama_runner cron-app-metadata
     llama_runner cron-cex

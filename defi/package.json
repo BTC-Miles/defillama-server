@@ -51,6 +51,7 @@
     "rwa-perps-api-dev": "export RWA_PERPS_SUBPATH=rwa-perps-test && npx ts-node --logError --transpile-only src/rwa/perps/server.ts",
     "run-governance": "npx ts-node --logError --transpile-only src/governance/test.ts",
     "cron-tvl": "npx ts-node --logError --transpile-only src/api2/cron-task/index.ts",
+    "cron-chain-assets-chart": "export AWS_REGION='eu-central-1' && export tableName='prod-table' && npx --node-options='--max-old-space-size=20144' ts-node --logError --transpile-only src/api2/cron-task/chainAssetsChart.ts",
     "cron-dimensions": "export AWS_REGION='eu-central-1' && export tableName='prod-table' && npx  --node-options='--max-old-space-size=20144' ts-node --logError --transpile-only src/api2/cron-task/dimensions.ts",
     "cron-reconcile-dimensions": "export AWS_REGION='eu-central-1' && export tableName='prod-table' && npx --node-options='--max-old-space-size=20144' ts-node --logError --transpile-only src/api2/cron-task/reconcileDimensions.ts",
     "cron-raises": "npx ts-node --logError --transpile-only src/api2/cron-task/raises.ts",
