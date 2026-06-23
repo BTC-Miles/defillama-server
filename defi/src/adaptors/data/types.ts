@@ -125,6 +125,9 @@ export enum AdaptorRecordType {
     dailyTransactionsCount = "dtc",
     dailyGasUsed = "dgu",
 
+    dailyCollateralLiquidated = "dcl",
+    dailyLiquidationVolume = "dlv",
+
 }
 
 export const DEFAULT_CHART_BY_ADAPTOR_TYPE: IJSON<AdaptorRecordType> = {
@@ -142,6 +145,7 @@ export const DEFAULT_CHART_BY_ADAPTOR_TYPE: IJSON<AdaptorRecordType> = {
     [AdapterType.NFT_VOLUME]: AdaptorRecordType.dailyVolume,
     [AdapterType.ACTIVE_USERS]: AdaptorRecordType.dailyActiveUsers,
     [AdapterType.NEW_USERS]: AdaptorRecordType.dailyNewUsers,
+    [AdapterType.LIQUIDATIONS]: AdaptorRecordType.dailyLiquidationVolume,
 }
 
 export const ACCOMULATIVE_ADAPTOR_TYPE: IJSON<AdaptorRecordType> = {
@@ -206,6 +210,9 @@ const EXTRA_TYPES: IJSON<AdaptorRecordType[]> = {
     [AdapterType.ACTIVE_USERS]: [
         AdaptorRecordType.dailyTransactionsCount,
         AdaptorRecordType.dailyGasUsed,
+    ],
+    [AdapterType.LIQUIDATIONS]: [
+        AdaptorRecordType.dailyCollateralLiquidated,
     ],
 }
 

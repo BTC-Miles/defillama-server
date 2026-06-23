@@ -185,6 +185,11 @@ export type FetchResultNewUsers = FetchResultBase & {
   dailyNewUsers?: FetchResponseValue;
 };
 
+export type FetchResultLiquidations = FetchResultBase & {
+  dailyCollateralLiquidated?: FetchResponseValue;
+  dailyLiquidationVolume?: FetchResponseValue;
+};
+
 // OPTIONS
 export type FetchResultOptions = FetchResultBase & {
   dailyPremiumVolume?: FetchResponseValue
@@ -211,9 +216,10 @@ export enum AdapterType {
   NFT_VOLUME = 'nft-volume',  // not used anywhere?
   ACTIVE_USERS = 'active-users',
   NEW_USERS = 'new-users',
+  LIQUIDATIONS = 'liquidations',
 }
 
-export type FetchResult = FetchResultVolume & FetchResultFees & FetchResultAggregators & FetchResultOptions & FetchResultIncentives & FetchResultActiveUsers & FetchResultNewUsers
+export type FetchResult = FetchResultVolume & FetchResultFees & FetchResultAggregators & FetchResultOptions & FetchResultIncentives & FetchResultActiveUsers & FetchResultNewUsers & FetchResultLiquidations
 
 export const whitelistedDimensionKeys = new Set([
   'startTimestamp', 'chain', 'timestamp', 'block',
@@ -223,6 +229,7 @@ export const whitelistedDimensionKeys = new Set([
   'tokenIncentives',
   'dailyOtherIncome', 'dailyOperatingIncome', 'dailyNetIncome',, 'dailyPremiumVolume', 'dailyNotionalVolume',
   'dailyActiveUsers', 'dailyNewUsers', 'dailyTransactionsCount', 'dailyGasUsed',
+  'dailyCollateralLiquidated', 'dailyLiquidationVolume',
 ])
 export const accumulativeKeySet = new Set([
   'totalVolume', 'totalBridgeVolume', 'tokenIncentives', 'totalPremiumVolume', 'totalNotionalVolume',

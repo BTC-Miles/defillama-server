@@ -9,6 +9,8 @@ export interface IChainMetadata {
   chainNewUsers?: boolean;
   gasUsed?: boolean;
   txCount?: boolean;
+  liquidationVolume?: boolean;
+  collateralLiquidated?: boolean;
   fees?: boolean;
   chainFees?: boolean;
   revenue?: boolean;
@@ -77,5 +79,7 @@ export interface IProtocolMetadata {
   newUsers?: boolean;
   gasUsed?: boolean;
   txCount?: boolean;
+  liquidationVolume?: boolean;
+  collateralLiquidated?: boolean;
   cex?: boolean;
 }

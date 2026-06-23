@@ -957,7 +957,7 @@ export async function generateDimensionsResponseFiles(cache: Record<AdapterType,
 
         const data = await getProtocolDataHandler({ recordType, protocolData: protocol })
 
-        if (![AdapterType.DEXS, AdapterType.DERIVATIVES, AdapterType.FEES].includes(adapterType)) delete data.chainBreakdown
+        if (![AdapterType.DEXS, AdapterType.DERIVATIVES, AdapterType.FEES, AdapterType.LIQUIDATIONS].includes(adapterType)) delete data.chainBreakdown
 
         if (!data.totalDataChart?.length) continue; // skip if there is no data
 

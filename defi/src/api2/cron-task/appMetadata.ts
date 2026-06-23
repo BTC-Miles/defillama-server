@@ -147,6 +147,8 @@ async function _storeAppMetadata() {
     newUsersData,
     gasUsedData,
     txCountData,
+    liquidationVolumeData,
+    collateralLiquidatedData,
   ] = await Promise.all([
     readCachedRouteData({ route: "/lite/protocols2" }),
     readCachedRouteData({ route: "/dimensions/chain-agg-data" }),
@@ -198,6 +200,14 @@ async function _storeAppMetadata() {
     }),
     readCachedRouteData({
       route: "/dimensions/active-users/dtc-lite",
+      defaultResponse: { protocols: [], allChains: [] },
+    }),
+    readCachedRouteData({
+      route: "/dimensions/liquidations/dlv-lite",
+      defaultResponse: { protocols: [], allChains: [] },
+    }),
+    readCachedRouteData({
+      route: "/dimensions/liquidations/dcl-lite",
       defaultResponse: { protocols: [], allChains: [] },
     }),
   ]);
@@ -852,6 +862,52 @@ async function _storeAppMetadata() {
       updateVisibleChainMetadata(chain, { txCount: true });
     }
 
+    for (const protocol of liquidationVolumeData.protocols) {
+      finalProtocols[protocol.defillamaId] = {
+        ...finalProtocols[protocol.defillamaId],
+        liquidationVolume: true,
+      };
+
+      if (protocol.parentProtocol) {
+        finalProtocols[protocol.parentProtocol] = {
+          ...finalProtocols[protocol.parentProtocol],
+          liquidationVolume: true,
+        };
+      }
+
+      if (protocolChainSetMap[protocol.defillamaId]) {
+        for (const chain of protocol.chains ?? []) {
+          protocolChainSetMap[protocol.defillamaId].add(chain);
+        }
+      }
+    }
+    for (const chain of liquidationVolumeData.allChains ?? []) {
+      updateVisibleChainMetadata(chain, { liquidationVolume: true });
+    }
+
+    for (const protocol of collateralLiquidatedData.protocols) {
+      finalProtocols[protocol.defillamaId] = {
+        ...finalProtocols[protocol.defillamaId],
+        collateralLiquidated: true,
+      };
+
+      if (protocol.parentProtocol) {
+        finalProtocols[protocol.parentProtocol] = {
+          ...finalProtocols[protocol.parentProtocol],
+          collateralLiquidated: true,
+        };
+      }
+
+      if (protocolChainSetMap[protocol.defillamaId]) {
+        for (const chain of protocol.chains ?? []) {
+          protocolChainSetMap[protocol.defillamaId].add(chain);
+        }
+      }
+    }
+    for (const chain of collateralLiquidatedData.allChains ?? []) {
+      updateVisibleChainMetadata(chain, { collateralLiquidated: true });
+    }
+
     const bridgesBySlug = new Set(bridgesData.bridges.map((b: any) => b.slug).filter((s: string | undefined) => !!s));
 
     for (const protocolId in finalProtocols) {
@@ -1024,6 +1080,8 @@ async function _storeAppMetadata() {
       chainNewUsers: { protocols: 0, chains: 0 },
       gasUsed: { protocols: 0, chains: 0 },
       txCount: { protocols: 0, chains: 0 },
+      liquidationVolume: { protocols: 0, chains: 0 },
+      collateralLiquidated: { protocols: 0, chains: 0 },
       lending: { protocols: lendingProtocols, chains: 0 },
       treasury: { protocols: 0, chains: 0, entities: entitiesData.length },
       emissions: { protocols: 0, chains: 0 },
@@ -1110,6 +1168,12 @@ async function _storeAppMetadata() {
       }
       if (protocol.txCount) {
         totalTrackedByMetric.txCount.protocols += 1;
+      }
+      if (protocol.liquidationVolume) {
+        totalTrackedByMetric.liquidationVolume.protocols += 1;
+      }
+      if (protocol.collateralLiquidated) {
+        totalTrackedByMetric.collateralLiquidated.protocols += 1;
       }
       if (protocol.emissions) {
         totalTrackedByMetric.emissions.protocols += 1;
@@ -1217,6 +1281,12 @@ async function _storeAppMetadata() {
       }
       if (chain.txCount) {
         totalTrackedByMetric.txCount.chains += 1;
+      }
+      if (chain.liquidationVolume) {
+        totalTrackedByMetric.liquidationVolume.chains += 1;
+      }
+      if (chain.collateralLiquidated) {
+        totalTrackedByMetric.collateralLiquidated.chains += 1;
       }
       if (chain.chainAssets) {
         totalTrackedByMetric.bridgedTVL.chains += 1;

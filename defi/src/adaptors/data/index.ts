@@ -56,7 +56,8 @@ const ADAPTER_TYPES_WITH_CONFIG_ID_AS_KEY = [
 // some metrics have a direct parent protocol data
 const ADAPTER_TYPES_LINKED_TO_PARENT_PROTOCOLS = [
   AdapterType.ACTIVE_USERS,
-  AdapterType.NEW_USERS
+  AdapterType.NEW_USERS,
+  AdapterType.LIQUIDATIONS,
 ]
 
 const _getAdapterData = (adapterType: AdapterType): AdaptorData => {
@@ -297,6 +298,12 @@ function getDimensionsConfig() {
     [AdapterType.NFT_VOLUME]: {
       KEYS_TO_STORE: {
         [AdaptorRecordType.dailyVolume]: AdaptorRecordTypeMapReverse[AdaptorRecordType.dailyVolume],
+      },
+    },
+    [AdapterType.LIQUIDATIONS]: {
+      KEYS_TO_STORE: {
+        [AdaptorRecordType.dailyCollateralLiquidated]: AdaptorRecordTypeMapReverse[AdaptorRecordType.dailyCollateralLiquidated],
+        [AdaptorRecordType.dailyLiquidationVolume]: AdaptorRecordTypeMapReverse[AdaptorRecordType.dailyLiquidationVolume],
       },
     },
   }
