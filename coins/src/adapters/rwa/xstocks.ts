@@ -71,8 +71,6 @@ async function getTokenPrices(timestamp: number) {
     }),
   );
 
-  // Identify chains that are already priced, then fan prices to the unpriced chains. 
-  // We never overwrite an existing price and we skip tokens with no prices
   for (const [address, { symbol, chains: tokenChains }] of Object.entries(
     byAddress,
   )) {
@@ -83,9 +81,11 @@ async function getTokenPrices(timestamp: number) {
     );
     if (pricedChains.length === 0) continue;
 
-    const price = pricesByChain[pricedChains[0]][address].price;
+    const bestChain = pricedChains[0];
+    const price = pricesByChain[bestChain][address].price;
     for (const chain of tokenChains) {
-      if (pricedChains.includes(chain)) continue;
+      const existing = pricesByChain[chain]?.[address];
+      if (existing?.confidence != null && existing.confidence > 0.95) continue;
       addToDBWritesList(
         writes,
         chain,
